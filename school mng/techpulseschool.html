@@ -1,0 +1,3345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSync Pro - School Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1da1f2;
+            --secondary: #14171a;
+            --background: #15202b;
+            --card-bg: #192734;
+            --text: #ffffff;
+            --text-secondary: #8899a6;
+            --border: #38444d;
+            --success: #17bf63;
+            --warning: #ffad1f;
+            --danger: #e0245e;
+            --sidebar-width: 275px;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        .theme-light {
+            --primary: #1da1f2;
+            --secondary: #f7f9fa;
+            --background: #ffffff;
+            --card-bg: #f7f9fa;
+            --text: #14171a;
+            --text-secondary: #657786;
+            --border: #e1e8ed;
+            --success: #17bf63;
+            --warning: #ffad1f;
+            --danger: #e0245e;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        .theme-blue {
+            --primary: #1da1f2;
+            --secondary: #0d2b3e;
+            --background: #0f2537;
+            --card-bg: #1a3650;
+            --text: #ffffff;
+            --text-secondary: #8fa3b7;
+            --border: #2a4a66;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        .theme-green {
+            --primary: #17bf63;
+            --secondary: #0d2b1a;
+            --background: #0f2719;
+            --card-bg: #1a3a27;
+            --text: #ffffff;
+            --text-secondary: #8fb7a3;
+            --border: #2a6644;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        .theme-purple {
+            --primary: #794bc4;
+            --secondary: #1e0d2b;
+            --background: #250f37;
+            --card-bg: #321a50;
+            --text: #ffffff;
+            --text-secondary: #a38fb7;
+            --border: #4a2a66;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        .theme-orange {
+            --primary: #ff7e29;
+            --secondary: #2b1a0d;
+            --background: #371a0f;
+            --card-bg: #50271a;
+            --text: #ffffff;
+            --text-secondary: #b7a38f;
+            --border: #663d2a;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        .theme-dark {
+            --primary: #1da1f2;
+            --secondary: #14171a;
+            --background: #15202b;
+            --card-bg: #192734;
+            --text: #ffffff;
+            --text-secondary: #8899a6;
+            --border: #38444d;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        .theme-whatsapp {
+            --primary: #25D366;
+            --secondary: #075E54;
+            --background: #e0f2e1;
+            --card-bg: #ffffff;
+            --text: #00c5ae;
+            --text-secondary: #667781;
+            --border: #e0f2e1;
+            --success: #25D366;
+            --warning: #ffad1f;
+            --danger: #e0245e;
+            --whatsapp-green: #25D366;
+            --whatsapp-light: #e0f2e1;
+            --whatsapp-dark: #075E54;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 12px;
+            padding: 5px 0;
+            cursor: pointer;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--primary);
+        }
+
+        .mobile-nav-item i {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1000;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.897);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--secondary);
+            border-right: 1px solid var(--border);
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.mobile-hidden {
+            transform: translateX(-100%);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-menu {
+            list-style: none;
+             text-shadow: rgba(0, 0, 0, 0.938);
+        }
+
+        .nav-item {
+            margin-bottom: 10px;
+            position: relative;
+             text-shadow: rgba(0, 0, 0, 0.938);
+            
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(29, 161, 242, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-link i {
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .nav-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .tweet-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .tweet-btn:hover {
+            background-color: #1a91da;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 30px;
+            margin-top: auto;
+            position: absolute;
+            bottom: 20px;
+            width: calc(var(--sidebar-width) - 40px);
+            cursor: pointer;
+        }
+
+        .user-profile:hover {
+            background-color: rgba(29, 161, 242, 0.1);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: bold;
+        }
+
+        .user-handle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-content.full-width {
+            margin-left: 0;
+        }
+
+        .content-area {
+            flex: 1;
+            max-width: 600px;
+            border-right: 1px solid var(--border);
+            border-left: 1px solid var(--border);
+        }
+
+        .content-header {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 70px;
+             text-shadow: 1px 3px 3px rgba(1, 0, 0, 0.568);
+             font-size:20px ;
+            
+        }
+
+        .content-title {
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: rgba(0, 0, 0, 0.938);
+        }
+
+        .navigation-arrows {
+            display: flex;
+            gap: 10px;
+            
+        }
+
+        .nav-arrow {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+
+        .nav-arrow:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .feed {
+            padding: 0;
+        }
+
+        /* Compose Post */
+        .compose-post {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .compose-input {
+            flex: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 10px 15px;
+            color: var(--text);
+            resize: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .compose-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .compose-action {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Tweet/Card Styles */
+        .tweet {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.2s;
+        }
+
+        .tweet:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .tweet-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .tweet-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .tweet-user {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+
+        .tweet-handle, .tweet-time {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .tweet-content {
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+
+        .tweet-image {
+            width: 100%;
+            border-radius: 15px;
+            margin-top: 10px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        .tweet-stats {
+            display: flex;
+            justify-content: space-between;
+            max-width: 400px;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        .tweet-stat {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .tweet-stat i {
+            margin-right: 5px;
+        }
+
+        .tweet-stat:hover {
+            color: var(--primary);
+        }
+
+        /* Right Sidebar Styles */
+        .right-sidebar {
+            width: 350px;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .search-box {
+            background-color: var(--card-bg);
+            border-radius: 30px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box i {
+            color: var(--text-secondary);
+            margin-right: 10px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--text);
+            width: 100%;
+            outline: none;
+        }
+
+        .trending-card, .who-to-follow-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .trend-item, .user-to-follow {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .trend-item:last-child, .user-to-follow:last-child {
+            border-bottom: none;
+        }
+
+        .trend-category {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .trend-name {
+            font-weight: bold;
+            margin: 2px 0;
+        }
+
+        .trend-count {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .follow-user {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-details {
+            display: flex;
+            align-items: center;
+        }
+
+        .follow-btn {
+            background-color: var(--text);
+            color: var(--secondary);
+            border: none;
+            border-radius: 30px;
+            padding: 7px 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .follow-btn:hover {
+            background-color: #d7dbdc;
+        }
+
+        /* Login Screen */
+        .login-container {
+            display: flex;
+            height: 100vh;
+            background-color: var(--background);
+        }
+
+        .login-left {
+            flex: 1;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .login-left i {
+            font-size: 300px;
+        }
+
+        .login-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 50px;
+        }
+
+        .login-title {
+            font-size: 64px;
+            font-weight: bold;
+            margin-bottom: 50px;
+        }
+
+        .login-subtitle {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .login-form {
+            max-width: 400px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .login-btn:hover {
+            background-color: #1a91da;
+        }
+
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 10px;
+            background-color: var(--card-bg);
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .user-type-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* WhatsApp-style Inbox */
+        .inbox-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 600px;
+            background-color: var(--whatsapp-light);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .inbox-header {
+            padding: 15px;
+            background-color: var(--whatsapp-dark);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inbox-title {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .inbox-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .inbox-contacts {
+            flex: 1;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .inbox-contact {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .inbox-contact:hover {
+            background: #f5f5f5;
+        }
+
+        .inbox-contact-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--whatsapp-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .inbox-contact-info {
+            flex: 1;
+        }
+
+        .inbox-contact-name {
+            font-weight: bold;
+            color: #075E54;
+        }
+
+        .inbox-contact-lastmsg {
+            color: #667781;
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .inbox-contact-time {
+            color: #667781;
+            font-size: 12px;
+        }
+
+        .inbox-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+            background-size: cover;
+        }
+
+        .inbox-chat-header {
+            padding: 15px;
+            background-color: var(--whatsapp-dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .inbox-back {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .inbox-chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .inbox-message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .inbox-message.sent {
+            justify-content: flex-end;
+        }
+
+        .inbox-message-content {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background-color: rgb(174, 59, 202);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .inbox-message.sent .inbox-message-content {
+            background-color: #505050;
+        }
+
+        .inbox-message-media {
+            max-width: 200px;
+            border-radius: 10px;
+            margin-top: 5px;
+        }
+
+        .inbox-message-time {
+            font-size: 11px;
+            color: #3cff00;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .inbox-input {
+            display: flex;
+            padding: 10px;
+            background-color: #a5a4a4;
+            align-items: center;
+        }
+
+        .inbox-input input {
+            flex: 1;
+            padding: 10px 15px;
+            background-color: white;
+            border: none;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .inbox-send {
+            background-color: var(--whatsapp-green);
+            color: rgb(19, 8, 179);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .inbox-attach {
+            background: none;
+            border: none;
+            color: #0004db;
+            font-size: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        /* Attendance System */
+        .attendance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .attendance-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .attendance-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .attendance-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .attendance-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .attendance-status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-present {
+            background-color: rgba(23, 191, 99, 0.2);
+            color: var(--success);
+        }
+
+        .status-absent {
+            background-color: rgba(224, 36, 94, 0.2);
+            color: var(--danger);
+        }
+
+        /* Theme Selector */
+        .theme-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .theme-options {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 200px;
+        }
+
+        .theme-option {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .theme-option:hover {
+            border-color: var(--text);
+        }
+
+        .theme-option.active {
+            border-color: var(--primary);
+        }
+
+        .theme-light-option {
+            background: linear-gradient(135deg, #1da1f2 0%, #f7f9fa 100%);
+        }
+
+        .theme-blue-option {
+            background: linear-gradient(135deg, #1da1f2 0%, #0f2537 100%);
+        }
+
+        .theme-green-option {
+            background: linear-gradient(135deg, #17bf63 0%, #0f2719 100%);
+        }
+
+        .theme-purple-option {
+            background: linear-gradient(135deg, #794bc4 0%, #250f37 100%);
+        }
+
+        .theme-orange-option {
+            background: linear-gradient(135deg, #ff7e29 0%, #371a0f 100%);
+        }
+
+        .theme-dark-option {
+            background: linear-gradient(135deg, #1da1f2 0%, #15202b 100%);
+        }
+
+        .theme-whatsapp-option {
+            background: linear-gradient(135deg, #25D366 0%, #075E54 100%);
+        }
+
+        /* Profile Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .profile-avatar-upload {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .avatar-upload-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Payment Status */
+        .payment-status-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--success);
+        }
+
+        .payment-status-card.overdue {
+            border-left-color: var(--danger);
+        }
+
+        .payment-status-card.pending {
+            border-left-color: var(--warning);
+        }
+
+        /* Admin Dashboard Enhancements */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .report-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Enhanced Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background: var(--secondary);
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav-item-full {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .mobile-nav-item-full:hover {
+            background: var(--primary);
+        }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 1rem;
+            width: calc(100% - 2rem);
+        }
+
+        /* Registration System */
+        .registration-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+            max-width: 500px;
+        }
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-input {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .right-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1000px) {
+            .sidebar {
+                width: 80px;
+            }
+            .sidebar .nav-text, .sidebar .user-info, .sidebar .logo-text {
+                display: none;
+            }
+            .main-content {
+                margin-left: 80px;
+            }
+            .nav-link {
+                justify-content: center;
+                padding: 15px;
+            }
+            .nav-link i {
+                margin-right: 0;
+            }
+            .user-profile {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+
+            .sidebar {
+                width: 280px;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-visible {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                margin-bottom: 60px;
+            }
+
+            .main-content.full-width {
+                margin-left: 0;
+            }
+
+            .content-area {
+                border-right: none;
+            }
+
+            .login-container {
+                flex-direction: column;
+            }
+
+            .login-left {
+                display: none;
+            }
+
+            .login-right {
+                padding: 20px;
+            }
+
+            .login-title {
+                font-size: 40px;
+            }
+
+            .login-subtitle {
+                font-size: 24px;
+            }
+
+            .inbox-container {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+                height: 70vh;
+                bottom: 80px;
+            }
+
+            .attendance-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .theme-options {
+                width: 180px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .sidebar {
+                width: 100%;
+            }
+
+            .tweet {
+                padding: 10px 15px;
+            }
+
+            .attendance-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-options {
+                width: 150px;
+            }
+
+            .theme-option {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Hidden class for toggling */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+    <link rel="shortcut icon" type="image/png" href="WhatsApp Image 2025-11-22 at 19 (1).jpg" >
+
+</head>
+<body class="theme-dark">
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Enhanced Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-column">
+            <a class="mobile-nav-item-full" data-page="dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a class="mobile-nav-item-full" data-page="attendance">
+                <i class="fas fa-calendar-check"></i> Attendance
+            </a>
+            <a class="mobile-nav-item-full" data-page="courses">
+                <i class="fas fa-book"></i> Courses
+            </a>
+            <a class="mobile-nav-item-full" data-page="payments">
+                <i class="fas fa-money-bill-wave"></i> Payments
+            </a>
+            <a class="mobile-nav-item-full" data-page="assignments">
+                <i class="fas fa-tasks"></i> Assignments
+            </a>
+            <a class="mobile-nav-item-full" data-page="inbox">
+                <i class="fas fa-inbox"></i> Inbox
+            </a>
+            <a class="mobile-nav-item-full" data-page="calendar">
+                <i class="fas fa-calendar-alt"></i> Calendar
+            </a>
+            <a class="mobile-nav-item-full" data-page="reports">
+                <i class="fas fa-chart-bar"></i> Reports
+            </a>
+            <a class="mobile-nav-item-full" data-page="settings">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+            
+            
+            <!-- Trending Section in Mobile Menu -->
+            <div class="trending-card" style="margin: 15px; background: var(--card-bg);">
+                <div class="card-title">📈 Trending Now</div>
+                <div class="trend-item">#FinalExams</div>
+                <div class="trend-item">#RemoteLearning</div>
+                <div class="trend-item">#EdTech</div>
+            </div>
+            
+            <!-- Who to Follow in Mobile Menu -->
+            <div class="who-to-follow-card" style="margin: 15px; background: var(--card-bg);">
+                <div class="card-title">👥 Who to Follow</div>
+                <div class="user-to-follow">
+                    <div class="follow-user">
+                        <div class="user-details">
+                            <div class="user-avatar" style="background-color: #17bf63;">MS</div>
+                            <div>
+                                <div class="user-name">Mathematics Dept</div>
+                                <div class="user-handle">@MathDept</div>
+                            </div>
+                        </div>
+                        <button class="follow-btn">Follow</button>
+                    </div>
+                </div>
+                <div class="user-to-follow">
+                    <div class="follow-user">
+                        <div class="user-details">
+                            <div class="user-avatar" style="background-color: #ffad1f;">SC</div>
+                            <div>
+                                <div class="user-name">Science Club</div>
+                                <div class="user-handle">@ScienceClub</div>
+                            </div>
+                        </div>
+                        <button class="follow-btn">Follow</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Logout Button -->
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <div class="theme-btn" id="themeToggle">
+            <i class="fas fa-palette"></i>
+        </div>
+        <div class="theme-options" id="themeOptions">
+            <div class="theme-option theme-light-option active" data-theme="light">Light</div>
+            <div class="theme-option theme-blue-option" data-theme="blue">Blue</div>
+            <div class="theme-option theme-green-option" data-theme="green">Green</div>
+            <div class="theme-option theme-purple-option" data-theme="purple">Purple</div>
+            <div class="theme-option theme-orange-option" data-theme="orange">Orange</div>
+            <div class="theme-option theme-dark-option" data-theme="dark">Dark</div>
+            <div class="theme-option theme-whatsapp-option" data-theme="whatsapp">WhatsApp</div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-left">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="login-right">
+            <h1 class="login-title">Techpulse EduSync</h1>
+            <h2 class="login-subtitle">School Management System</h2>
+            
+            <div class="user-type-selector">
+                <button class="user-type-btn active" data-type="student">Student</button>
+                <button class="user-type-btn" data-type="lecturer">Lecturer</button>
+                <button class="user-type-btn" data-type="admin">Administrator</button>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <input type="text" class="form-control" id="username" placeholder="Registration Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+            
+            <div style="margin-top: 20px;">
+                <button class="tweet-btn" onclick="showRegistration()" style="background: var(--success);">
+                    <i class="fas fa-user-plus"></i> Create New Account
+                </button>
+            </div>
+            
+            <div class="demo-accounts" style="margin-top: 30px; font-size: 14px; color: var(--text-secondary);">
+              
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Section -->
+    <div class="registration-section hidden" id="registrationSection">
+        <h2 style="text-align: center; margin-bottom: 20px; color: var(--text);">Create Account</h2>
+        <form class="registration-form" onsubmit="createAccount(event)">
+            <input type="text" class="form-input" placeholder="Personal Code (e.g., techpulse***001)" required>
+            <input type="text" class="form-input" placeholder="Full Name" required>
+            <input type="email" class="form-input" placeholder="Email" required>
+            <input type="password" class="form-input" placeholder="Password" required>
+            <input type="password" class="form-input" placeholder="Confirm Password" required>
+            <select class="form-input" required>
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="lecturer">Lecturer</option>
+                <option value="admin">Administrator</option>
+            </select>
+            <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+        <button class="logout-btn" onclick="showLogin()" style="background: var(--primary); margin-top: 15px;">
+            Back to Login
+        </button>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container hidden" id="appContainer">
+        <!-- Sidebar -->
+        <div class="sidebar mobile-hidden" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="logo-text">Techpulse EduSync</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="attendance">
+                        <i class="fas fa-calendar-check"></i>
+                        <span class="nav-text">Attendance</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span class="nav-text">Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="payments">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span class="nav-text">Payments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+                        <span class="nav-text">Assignments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="inbox">
+                        <i class="fas fa-inbox"></i>
+                        <span class="nav-text">Inbox</span>
+                        <span class="nav-badge">3</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="calendar">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span class="nav-text">Calendar</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span class="nav-text">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <button class="tweet-btn" id="composeBtn">
+                <i class="fas fa-edit"></i> Create Post
+            </button>
+                <!-- Logout Button -->
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+
+
+            
+            <div class="user-profile" id="userProfileBtn">
+                <div class="user-avatar" id="userAvatar">JD</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">John Doe</div>
+                    <div class="user-handle" id="userHandle">@REG2024001</div>
+                </div>
+                <i class="fas fa-ellipsis-h"></i>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content full-width" id="mainContent">
+            <div class="content-area">
+                <div class="content-header">
+                    <div class="content-title" id="contentTitle">Dashboard</div>
+                    <div class="navigation-arrows">
+                        <button class="nav-arrow" id="navBack">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <button class="nav-arrow" id="navForward">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Compose Post -->
+                <div class="compose-post hidden" id="composePost">
+                    <div class="user-avatar" id="composeAvatar">JD</div>
+                    <div style="flex: 1;">
+                        <textarea class="compose-input" id="composeInput" placeholder="What's happening?"></textarea>
+                        <div class="compose-actions">
+                            <button class="compose-action" id="addPhotoBtn">
+                                <i class="fas fa-image"></i>
+                            </button>
+                            <button class="compose-action">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="compose-action">
+                                <i class="fas fa-poll"></i>
+                            </button>
+                            <button class="compose-action">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                            <button class="tweet-btn" style="padding: 5px 15px; margin-left: auto;" id="postBtn">Post</button>
+                        </div>
+                        <div id="composePreview"></div>
+                    </div>
+                </div>
+                
+                <div class="feed" id="contentFeed">
+                    <!-- Content will be dynamically loaded here -->
+                </div>
+            </div>
+            
+            <div class="right-sidebar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search EduSync">
+                </div>
+                
+                <div class="trending-card">
+                    <div class="card-title">School Trends</div>
+                    <div class="trend-item">
+                        <div class="trend-category">Education · Trending</div>
+                        <div class="trend-name">#RemoteLearning</div>
+                        <div class="trend-count">2,543 posts</div>
+                    </div>
+                    <div class="trend-item">
+                        <div class="trend-category">Academics · 📈 Trending</div>
+                        <div class="trend-name">#FinalExams</div>
+                        <div class="trend-count">1,876 posts</div>
+                    </div>
+                    <div class="trend-item">
+                        <div class="trend-category">Technology · Trending</div>
+                        <div class="trend-name">#EdTech</div>
+                        <div class="trend-count">3,210 posts</div>
+                    </div>
+                </div>
+                
+                <div class="who-to-follow-card">
+                    <div class="card-title">Who to follow</div>
+
+
+
+<div class="user-to-follow">
+                        <div class="follow-user">
+                            <div class="user-details">
+                                <div class="user-avatar" style="background-color: #17bf63;">TF</div>
+                                <div>
+                                    <div class="user-name">Tugume Frank</div>
+                                    <div class="user-handle">@guild presdent</div>
+                                </div>
+                            </div>
+                            <button class="follow-btn">Follow</button>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                    <div class="user-to-follow">
+                        <div class="follow-user">
+                            <div class="user-details">
+                                <div class="user-avatar" style="background-color: #17bf63;">MS</div>
+                                <div>
+                                    <div class="user-name">Mathematics Dept</div>
+                                    <div class="user-handle">@MathDept</div>
+                                </div>
+                            </div>
+                            <button class="follow-btn">Follow</button>
+                        </div>
+                    </div>
+                    <div class="user-to-follow">
+                        <div class="follow-user">
+                            <div class="user-details">
+                                <div class="user-avatar" style="background-color: #ffad1f;">SC</div>
+                                <div>
+                                    <div class="user-name">Science Club</div>
+                                    <div class="user-handle">@ScienceClub</div>
+                                </div>
+                            </div>
+                            <button class="follow-btn">Follow</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <a href="#" class="mobile-nav-item active" data-page="dashboard">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="courses">
+            <i class="fas fa-book"></i>
+            <span>Courses</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="inbox">
+            <i class="fas fa-inbox"></i>
+            <span>Inbox</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-page="calendar">
+            <i class="fas fa-calendar"></i>
+            <span>Calendar</span>
+        </a>
+        <a href="#" class="mobile-nav-item" id="mobileMenuToggle">
+            <i class="fas fa-bars"></i>
+            <span>More</span>
+        </a>
+    </div>
+
+    <!-- WhatsApp-style Inbox -->
+    <div class="inbox-container hidden" id="inboxContainer">
+        <div class="inbox-header">
+            <div class="inbox-title">
+                <i class="fas fa-inbox"></i> Inbox
+            </div>
+            <button class="inbox-close" id="inboxClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Enhanced Inbox Search -->
+        <div style="padding: 10px; background: white; border-bottom: 1px solid #f0f0f0;">
+            <div class="search-box" style="background: #f0f0f0; margin: 0;">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for new contacts..." id="contactSearch">
+            </div>
+        </div>
+        
+        <div class="inbox-contacts" id="inboxContacts">
+            <!-- Contacts will be populated here -->
+        </div>
+        <div class="inbox-chat hidden" id="inboxChat">
+            <div class="inbox-chat-header">
+                <button class="inbox-back" id="inboxBack">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <div class="inbox-contact-avatar" id="chatAvatar">MS</div>
+                <div class="inbox-contact-info">
+                    <div class="inbox-contact-name" id="chatName">Mathematics Department</div>
+                    <div class="inbox-contact-lastmsg">Online</div>
+                </div>
+            </div>
+            <div class="inbox-chat-messages" id="inboxMessages">
+                <!-- Messages will appear here -->
+            </div>
+            <div class="inbox-input">
+                <button class="inbox-attach" id="inboxAttach">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <input type="text" id="inboxInput" placeholder="Type a message">
+                <button class="inbox-send" id="inboxSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-overlay hidden" id="profileModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Edit Profile</div>
+                <button class="modal-close" id="profileModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="profile-avatar-upload">
+                <div class="profile-avatar-large" id="profileAvatarLarge">
+                    <div class="avatar-upload-btn" id="avatarUploadBtn">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                <p style="color: var(--text-secondary); margin-top: 10px;">Click the camera icon to change your profile picture</p>
+            </div>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" id="profileName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-control" id="profileEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-control" id="profilePhone">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea class="form-control" id="profileBio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <button type="submit" class="tweet-btn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Demo Data
+        const demoData = {
+            students: [
+                { id: 1, username: 'REG2025-08-41588', password: 'frankjohnz*1', name: 'Frank Tugume', role: 'student', avatar: 'TF', courses: ['Mathematics', 'fundamentals of IT', 'English language skills'], attendance: { present: 45, total: 50 }, email: 'tugumef195@gmail.com', phone: '+256701169202', bio: 'The Code smith' },
+                { id: 2, username: 'REG2024001', password: 'password123', name: 'Sarah Johnson', role: 'student', avatar: 'SJ', courses: ['Mathematics', 'History', 'Art'], attendance: { present: 48, total: 50 }, email: 'sarah.johnson@student.edu', phone: '+2567011221', bio: 'Art and history lover' },
+                { id: 3, username: 'REG2024002', password: 'password123', name: 'Michael Brown', role: 'student', avatar: 'MB', courses: ['Science', 'Geography', 'PE'], attendance: { present: 42, total: 50 }, email: 'michael.brown@student.edu', phone: '+256734567892', bio: 'Science geek and athlete' }
+            ],
+            lecturers: [
+                { id: 11, username: 'LEC001', password: 'password123', name: 'Dr. Namukisa Gorret', role: 'lecturer', avatar: 'NG', department: 'Mathematics and computing', courses: ['Mathematics', 'Advanced Calculus'], email: 'tugumef195@gmail.com', phone: '+256734567800', bio: 'Mathematics Professor with 15 years experience' },
+                { id: 12, username: 'LEC002', password: 'password123', name: 'Prof. magondo william ', role: 'lecturer', avatar: 'LW', department: 'Science', courses: ['Science', 'Biology'], email: 'l.white@edu.edu', phone: '+256734567801', bio: 'Biology Department Head' }
+            ],
+            admins: [
+                { id: 16, username: 'ADMIN001', password: 'password123', name: 'Principal Fred', role: 'admin', avatar: 'KF', email: 'principal@techpulse.edu', phone: '+256704402924', bio: 'School Principal' }
+            ],
+            paymentStatus: [
+                { studentId: 1, hasPaid: true, amount: 500, dueDate: '2025-03-15' },
+                { studentId: 2, hasPaid: false, amount: 500, dueDate: '2025-03-15' },
+                { studentId: 3, hasPaid: true, amount: 500, dueDate: '2025-03-15' }
+            ],
+            posts: [
+                { id: 1, userId: 11, content: 'Reminder: Calculus quiz tomorrow in Room 205. Bring your calculators!', timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000), likes: 15, comments: 8, shares: 3 },
+                { id: 2, userId: 12, content: 'Science fair projects are due next Friday. Make sure to submit your proposals by then!', timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000), likes: 23, comments: 12, shares: 5 }
+            ],
+            // New registration codes
+            registrationCodes: [
+                { code: 'techpulse3x1001', role: 'student', used: false },
+                { code: 'INVITE002', role: 'student', used: false },
+                { code: 'INVITE003', role: 'lecturer', used: false },
+                { code: 'INVITE004', role: 'admin', used: false }
+            ]
+        };
+
+        // Application State
+        let currentUser = null;
+        let currentPage = 'dashboard';
+        let currentTheme = 'dark';
+        let userAvatar = null;
+        let navigationHistory = ['dashboard'];
+        let historyIndex = 0;
+
+        // DOM Elements
+        const loginScreen = document.getElementById('loginScreen');
+        const appContainer = document.getElementById('appContainer');
+        const loginForm = document.getElementById('loginForm');
+        const userTypeBtns = document.querySelectorAll('.user-type-btn');
+        const usernameInput = document.getElementById('username');
+        const contentTitle = document.getElementById('contentTitle');
+        const contentFeed = document.getElementById('contentFeed');
+        const userName = document.getElementById('userName');
+        const userHandle = document.getElementById('userHandle');
+        const userAvatarElement = document.getElementById('userAvatar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeOptions = document.getElementById('themeOptions');
+        const themeOptionBtns = document.querySelectorAll('.theme-option');
+        const inboxContainer = document.getElementById('inboxContainer');
+        const inboxClose = document.getElementById('inboxClose');
+        const inboxInput = document.getElementById('inboxInput');
+        const inboxSend = document.getElementById('inboxSend');
+        const inboxMessages = document.getElementById('inboxMessages');
+        const composeBtn = document.getElementById('composeBtn');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const userProfileBtn = document.getElementById('userProfileBtn');
+        const profileModal = document.getElementById('profileModal');
+        const profileModalClose = document.getElementById('profileModalClose');
+        const profileForm = document.getElementById('profileForm');
+        const profileName = document.getElementById('profileName');
+        const profileEmail = document.getElementById('profileEmail');
+        const profilePhone = document.getElementById('profilePhone');
+        const profileBio = document.getElementById('profileBio');
+        const profileAvatarLarge = document.getElementById('profileAvatarLarge');
+        const avatarUploadBtn = document.getElementById('avatarUploadBtn');
+        const avatarInput = document.getElementById('avatarInput');
+        const inboxContacts = document.getElementById('inboxContacts');
+        const inboxChat = document.getElementById('inboxChat');
+        const inboxBack = document.getElementById('inboxBack');
+        const chatAvatar = document.getElementById('chatAvatar');
+        const chatName = document.getElementById('chatName');
+        const composePost = document.getElementById('composePost');
+        const composeInput = document.getElementById('composeInput');
+        const postBtn = document.getElementById('postBtn');
+        const addPhotoBtn = document.getElementById('addPhotoBtn');
+        const composePreview = document.getElementById('composePreview');
+        const composeAvatar = document.getElementById('composeAvatar');
+        const navBack = document.getElementById('navBack');
+        const navForward = document.getElementById('navForward');
+        const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+        const inboxAttach = document.getElementById('inboxAttach');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const registrationSection = document.getElementById('registrationSection');
+        const contactSearch = document.getElementById('contactSearch');
+        const mobileNavItemsFull = document.querySelectorAll('.mobile-nav-item-full');
+
+        // Event Listeners
+        loginForm.addEventListener('submit', handleLogin);
+        userTypeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                userTypeBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateUsernamePlaceholder(btn.dataset.type);
+            });
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToPage(link.dataset.page);
+            });
+        });
+
+        mobileNavItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                mobileNavItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                navigateToPage(item.dataset.page);
+            });
+        });
+
+        mobileNavItemsFull.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToPage(item.dataset.page);
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        mobileMenuToggle.addEventListener('click', (e) => {
+            e.preventDefault();
+            mobileMenu.classList.toggle('active');
+        });
+
+        themeToggle.addEventListener('click', () => {
+            themeOptions.style.display = themeOptions.style.display === 'grid' ? 'none' : 'grid';
+        });
+
+        themeOptionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const theme = btn.dataset.theme;
+                changeTheme(theme);
+                themeOptionBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                themeOptions.style.display = 'none';
+            });
+        });
+
+        inboxClose.addEventListener('click', () => {
+            inboxContainer.classList.add('hidden');
+        });
+
+        inboxSend.addEventListener('click', sendInboxMessage);
+        inboxInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendInboxMessage();
+        });
+
+        inboxBack.addEventListener('click', () => {
+            inboxChat.classList.add('hidden');
+        });
+
+        composeBtn.addEventListener('click', () => {
+            composePost.classList.toggle('hidden');
+        });
+
+        postBtn.addEventListener('click', createPost);
+        addPhotoBtn.addEventListener('click', () => {
+            avatarInput.click();
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-visible');
+        });
+
+        userProfileBtn.addEventListener('click', openProfileModal);
+        profileModalClose.addEventListener('click', () => {
+            profileModal.classList.add('hidden');
+        });
+
+        profileForm.addEventListener('submit', saveProfile);
+        avatarUploadBtn.addEventListener('click', () => {
+            avatarInput.click();
+        });
+
+        avatarInput.addEventListener('change', handleAvatarUpload);
+
+        navBack.addEventListener('click', navigateBack);
+        navForward.addEventListener('click', navigateForward);
+
+        inboxAttach.addEventListener('click', () => {
+            avatarInput.click();
+        });
+
+        contactSearch.addEventListener('input', searchContacts);
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target) &&
+                sidebar.classList.contains('mobile-visible')) {
+                sidebar.classList.remove('mobile-visible');
+            }
+            
+            if (!mobileMenu.contains(e.target) && 
+                !mobileMenuToggle.contains(e.target) &&
+                mobileMenu.classList.contains('active')) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Functions
+        function updateUsernamePlaceholder(userType) {
+            if (userType === 'student') {
+                usernameInput.placeholder = 'Registration Number';
+            } else if (userType === 'lecturer') {
+                usernameInput.placeholder = 'Staff Number';
+            } else {
+                usernameInput.placeholder = 'Admin ID';
+            }
+        }
+
+        function showRegistration() {
+            loginScreen.classList.add('hidden');
+            registrationSection.classList.remove('hidden');
+        }
+
+        function showLogin() {
+            registrationSection.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+        }
+
+        function createAccount(e) {
+            e.preventDefault();
+            const personalCode = e.target[0].value;
+            const fullName = e.target[1].value;
+            const email = e.target[2].value;
+            const password = e.target[3].value;
+            const role = e.target[4].value;
+            
+            // Validate personal code
+            const validCode = demoData.registrationCodes.find(code => 
+                code.code === personalCode && !code.used
+            );
+            
+            if (validCode) {
+                // Mark code as used
+                validCode.used = true;
+                
+                // Create new user
+                const newUser = {
+                    id: demoData.students.length + demoData.lecturers.length + demoData.admins.length + 1,
+                    username: generateUsername(role),
+                    password: password,
+                    name: fullName,
+                    role: role,
+                    avatar: generateInitials(fullName),
+                    courses: role === 'student' ? ['Mathematics', 'Science', 'English'] : [],
+                    attendance: role === 'student' ? { present: 0, total: 0 } : null,
+                    email: email,
+                    phone: '',
+                    bio: ''
+                };
+                
+                // Add to appropriate array
+                if (role === 'student') {
+                    demoData.students.push(newUser);
+                } else if (role === 'lecturer') {
+                    demoData.lecturers.push(newUser);
+                } else {
+                    demoData.admins.push(newUser);
+                }
+                
+                alert(`Account created successfully! Your username is: ${newUser.username}`);
+                showLogin();
+            } else {
+                alert('Invalid personal code. Please check and try again.');
+            }
+        }
+
+        function generateUsername(role) {
+            if (role === 'student') {
+                return `REG${2024000 + demoData.students.length + 1}`;
+            } else if (role === 'lecturer') {
+                return `LEC${String(demoData.lecturers.length + 1).padStart(3, '0')}`;
+            } else {
+                return `ADMIN${String(demoData.admins.length + 1).padStart(3, '0')}`;
+            }
+        }
+
+        function generateInitials(name) {
+            return name.split(' ').map(n => n[0]).join('').toUpperCase();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = usernameInput.value;
+            const password = document.getElementById('password').value;
+            const userType = document.querySelector('.user-type-btn.active').dataset.type;
+            
+            // Find user
+            let user = null;
+            if (userType === 'student') {
+                user = demoData.students.find(u => u.username === username && u.password === password);
+            } else if (userType === 'lecturer') {
+                user = demoData.lecturers.find(u => u.username === username && u.password === password);
+            } else {
+                user = demoData.admins.find(u => u.username === username && u.password === password);
+            }
+            
+            if (user) {
+                currentUser = user;
+                loginScreen.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+                updateUserInterface();
+                loadPageContent('dashboard');
+                
+                // Load saved avatar from localStorage
+                const savedAvatar = localStorage.getItem(`avatar_${currentUser.username}`);
+                if (savedAvatar) {
+                    userAvatar = savedAvatar;
+                    userAvatarElement.style.backgroundImage = `url(${savedAvatar})`;
+                    userAvatarElement.textContent = '';
+                    composeAvatar.style.backgroundImage = `url(${savedAvatar})`;
+                    composeAvatar.textContent = '';
+                }
+                
+                // Save login state
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.setItem('currentPage', 'dashboard');
+            } else {
+                alert('Invalid credentials! Please use the demo accounts provided.');
+            }
+        }
+
+        function updateUserInterface() {
+            userName.textContent = currentUser.name;
+            userHandle.textContent = `@${currentUser.username}`;
+            userAvatarElement.textContent = currentUser.avatar;
+            composeAvatar.textContent = currentUser.avatar;
+            
+            // Update navigation based on user role
+            if (currentUser.role === 'student') {
+                document.querySelector('[data-page="attendance"] .nav-text').textContent = 'My Attendance';
+                document.querySelector('[data-page="courses"] .nav-text').textContent = 'My Courses';
+                document.querySelector('[data-page="payments"] .nav-text').textContent = 'My Payments';
+            } else if (currentUser.role === 'lecturer') {
+                document.querySelector('[data-page="attendance"] .nav-text').textContent = 'Take Attendance';
+                document.querySelector('[data-page="courses"] .nav-text').textContent = 'My Classes';
+                document.querySelector('[data-page="payments"] .nav-text').textContent = 'Payment Reports';
+            } else {
+                document.querySelector('[data-page="attendance"] .nav-text').textContent = 'Attendance Reports';
+                document.querySelector('[data-page="courses"] .nav-text').textContent = 'Course Management';
+                document.querySelector('[data-page="payments"] .nav-text').textContent = 'Payment Management';
+            }
+            
+            // Update mobile nav active state
+            mobileNavItems.forEach(item => {
+                if (item.dataset.page === currentPage) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        function navigateToPage(page) {
+            // Update navigation history
+            if (navigationHistory[historyIndex] !== page) {
+                navigationHistory = navigationHistory.slice(0, historyIndex + 1);
+                navigationHistory.push(page);
+                historyIndex++;
+            }
+            
+            // Update nav buttons state
+            navBack.disabled = historyIndex === 0;
+            navForward.disabled = historyIndex === navigationHistory.length - 1;
+            
+            currentPage = page;
+            loadPageContent(page);
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.page === page);
+            });
+            
+            // Close mobile sidebar after navigation
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove('mobile-visible');
+            }
+            
+            // Save current page
+            localStorage.setItem('currentPage', page);
+        }
+
+        function navigateBack() {
+            if (historyIndex > 0) {
+                historyIndex--;
+                const page = navigationHistory[historyIndex];
+                currentPage = page;
+                loadPageContent(page);
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.page === page);
+                });
+                
+                // Update nav buttons state
+                navBack.disabled = historyIndex === 0;
+                navForward.disabled = historyIndex === navigationHistory.length - 1;
+            }
+        }
+
+        function navigateForward() {
+            if (historyIndex < navigationHistory.length - 1) {
+                historyIndex++;
+                const page = navigationHistory[historyIndex];
+                currentPage = page;
+                loadPageContent(page);
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.page === page);
+                });
+                
+                // Update nav buttons state
+                navBack.disabled = historyIndex === 0;
+                navForward.disabled = historyIndex === navigationHistory.length - 1;
+            }
+        }
+
+        function loadPageContent(page) {
+            contentTitle.textContent = getPageTitle(page);
+            contentFeed.innerHTML = '';
+            
+            if (page === 'dashboard') {
+                loadDashboard();
+            } else if (page === 'attendance') {
+                loadAttendance();
+            } else if (page === 'courses') {
+                loadCourses();
+            } else if (page === 'payments') {
+                loadPayments();
+            } else if (page === 'assignments') {
+                loadAssignments();
+            } else if (page === 'inbox') {
+                loadInbox();
+            } else if (page === 'calendar') {
+                loadCalendar();
+            } else if (page === 'reports') {
+                loadReports();
+            } else if (page === 'settings') {
+                loadSettings();
+            }
+        }
+
+        function getPageTitle(page) {
+            const titles = {
+                dashboard: 'Dashboard',
+                attendance: currentUser.role === 'student' ? 'My Attendance' : 
+                           currentUser.role === 'lecturer' ? 'Take Attendance' : 'Attendance Reports',
+                courses: currentUser.role === 'student' ? 'My Courses' : 
+                        currentUser.role === 'lecturer' ? 'My Classes' : 'Course Management',
+                payments: currentUser.role === 'student' ? 'My Payments' : 'Payment Management',
+                assignments: 'Assignments',
+                inbox: 'Inbox',
+                calendar: 'Calendar',
+                reports: 'Reports',
+                settings: 'Settings'
+            };
+            return titles[page];
+        }
+
+        function loadDashboard() {
+            let html = '';
+            
+            // Add posts
+            demoData.posts.forEach(post => {
+                const user = [...demoData.students, ...demoData.lecturers, ...demoData.admins].find(u => u.id === post.userId);
+                const timeAgo = getTimeAgo(post.timestamp);
+                
+                html += `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${user.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${user.name}</span>
+                                <span class="tweet-handle">@${user.username}</span>
+                                <span class="tweet-time">· ${timeAgo}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            ${post.content}
+                        </div>
+                        <div class="tweet-stats">
+                            <div class="tweet-stat"><i class="far fa-comment"></i> ${post.comments}</div>
+                            <div class="tweet-stat"><i class="fas fa-retweet"></i> ${post.shares}</div>
+                            <div class="tweet-stat"><i class="far fa-heart"></i> ${post.likes}</div>
+                            <div class="tweet-stat"><i class="far fa-share-square"></i></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (currentUser.role === 'admin') {
+                const totalStudents = demoData.students.length;
+                const totalLecturers = demoData.lecturers.length;
+                const totalAdmins = demoData.admins.length;
+                const paidCount = demoData.paymentStatus.filter(p => p.hasPaid).length;
+                const collectionRate = Math.round((paidCount / demoData.paymentStatus.length) * 100);
+                
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>Admin Dashboard Overview</h3>
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <div class="stat-value">${totalStudents}</div>
+                                    <div class="stat-label">Total Students</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">${totalLecturers}</div>
+                                    <div class="stat-label">Teaching Staff</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">${totalAdmins}</div>
+                                    <div class="stat-label">Administrators</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">${collectionRate}%</div>
+                                    <div class="stat-label">Fee Collection</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ${html}
+                `;
+            }
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadAttendance() {
+            let html = '';
+            
+            if (currentUser.role === 'student') {
+                const attendancePercent = Math.round((currentUser.attendance.present / currentUser.attendance.total) * 100);
+                
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>My Attendance Summary</h3>
+                            <div style="display: flex; align-items: center; margin: 15px 0;">
+                                <div style="flex: 1;">
+                                    <div style="font-size: 36px; font-weight: bold; color: ${attendancePercent >= 80 ? '#17bf63' : attendancePercent >= 70 ? '#ffad1f' : '#e0245e'}">${attendancePercent}%</div>
+                                    <div style="color: var(--text-secondary);">Overall Attendance Rate</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div style="font-size: 18px; font-weight: bold;">${currentUser.attendance.present}/${currentUser.attendance.total}</div>
+                                    <div style="color: var(--text-secondary);">Classes Attended</div>
+                                </div>
+                            </div>
+                            <div style="background: var(--border); height: 10px; border-radius: 5px; overflow: hidden; margin: 10px 0;">
+                                <div style="height: 100%; width: ${attendancePercent}%; background: ${attendancePercent >= 80 ? '#17bf63' : attendancePercent >= 70 ? '#ffad1f' : '#e0245e'};"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (currentUser.role === 'lecturer') {
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>Take Attendance for Today</h3>
+                            <p>Select your class and mark students as present or absent.</p>
+                            
+                            <div style="margin: 20px 0;">
+                                <select class="form-control" style="margin-bottom: 15px;">
+                                    <option>Select Class</option>
+                                    <option>Mathematics - Grade 10A</option>
+                                    <option>Advanced Calculus - Grade 12</option>
+                                </select>
+                                
+                                <div class="attendance-grid">
+                                    ${demoData.students.slice(0, 8).map(student => `
+                                        <div class="attendance-card" onclick="toggleAttendance(${student.id})">
+                                            <div class="attendance-avatar">${student.avatar}</div>
+                                            <div class="attendance-name">${student.name}</div>
+                                            <div class="attendance-status status-present">Present</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                
+                                <button class="tweet-btn" style="margin-top: 20px;">Submit Attendance</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const presentCount = demoData.students.reduce((sum, student) => sum + student.attendance.present, 0);
+                const totalCount = demoData.students.reduce((sum, student) => sum + student.attendance.total, 0);
+                const overallAttendance = Math.round((presentCount / totalCount) * 100);
+                
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>School Attendance Overview</h3>
+                            <p>Overall attendance rate across all classes and students.</p>
+                            
+                            <div style="display: flex; align-items: center; margin: 20px 0;">
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="font-size: 36px; font-weight: bold; color: #17bf63;">${overallAttendance}%</div>
+                                    <div style="color: var(--text-secondary);">School Average</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;">
+                                    <div style="font-size: 36px; font-weight: bold; color: #1da1f2;">${demoData.students.length}</div>
+                                    <div style="color: var(--text-secondary);">Total Students</div>
+                                </div>
+                            </div>
+                            
+                            <h4 style="margin: 20px 0 10px;">Attendance by Class</h4>
+                            ${['Information tech 1.1', 'Information tech 1.2', 'Computer science 1.1', 'Computer science 1.2', 'Software Eng','Business computing','Business Admin','industrial Art','civil Eng','Electrical Eng','Dplma CS','Dplma IT','Dplma BA','Dplma SE'].map(className => {
+                                const classAttendance = Math.floor(Math.random() * 20) + 80;
+                                return `
+                                    <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                                            <div style="font-weight: bold;">${className}</div>
+                                            <div style="color: ${classAttendance >= 90 ? '#17bf63' : classAttendance >= 80 ? '#ffad1f' : '#e0245e'}; font-weight: bold;">${classAttendance}%</div>
+                                        </div>
+                                        <div style="background: var(--border); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 10px;">
+                                            <div style="height: 100%; width: ${classAttendance}%; background: ${classAttendance >= 90 ? '#17bf63' : classAttendance >= 80 ? '#ffad1f' : '#e0245e'};"></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadCourses() {
+            let html = '';
+            
+            if (currentUser.role === 'student') {
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>My Courses</h3>
+                            <p>You are currently enrolled in the following courses:</p>
+                            
+                            ${currentUser.courses.map(course => `
+                                <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                    <div style="font-weight: bold; font-size: 18px;">${course}</div>
+                                    <div style="color: var(--text-secondary); margin: 5px 0;">Dr. ${demoData.lecturers[0].name}</div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                                        <span>Mon, Wed, Fri • 10:00 AM</span>
+                                        <span>Room 20${Math.floor(Math.random() * 5) + 1}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (currentUser.role === 'lecturer') {
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>My Classes</h3>
+                            <p>You are currently teaching the following classes:</p>
+                            
+                            ${currentUser.courses.map(course => `
+                                <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                    <div style="font-weight: bold; font-size: 18px;">${course}</div>
+                                    <div style="color: var(--text-secondary); margin: 5px 0;">${Math.floor(Math.random() * 20) + 15} students enrolled</div>
+                                    <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                                        <span>Mon, Wed, Fri • ${Math.floor(Math.random() * 6) + 9}:00 AM</span>
+                                        <span>Room 30${Math.floor(Math.random() * 5) + 1}</span>
+                                    </div>
+                                    <button class="tweet-btn" style="margin-top: 10px; padding: 8px 15px; font-size: 14px;">Manage Class</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>Course Management</h3>
+                            <p>Manage all courses offered at the school.</p>
+                            
+                            <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold; font-size: 18px;">Mathematics Department</div>
+                                        <div style="color: var(--text-secondary); margin: 5px 0;">12 courses • ${demoData.lecturers.filter(l => l.department === 'Mathematics').length} lecturers</div>
+                                    </div>
+                                    <button class="tweet-btn" style="padding: 8px 15px; font-size: 14px;">Manage</button>
+                                </div>
+                            </div>
+                            
+                            <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold; font-size: 18px;">Science Department</div>
+                                        <div style="color: var(--text-secondary); margin: 5px 0;">10 courses • ${demoData.lecturers.filter(l => l.department === 'Science').length} lecturers</div>
+                                    </div>
+                                    <button class="tweet-btn" style="padding: 8px 15px; font-size: 14px;">Manage</button>
+                                </div>
+                            </div>
+                            
+                            <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-weight: bold; font-size: 18px;">Humanities Department</div>
+                                        <div style="color: var(--text-secondary); margin: 5px 0;">15 courses • ${demoData.lecturers.filter(l => l.department === 'English' || l.department === 'History').length} lecturers</div>
+                                    </div>
+                                    <button class="tweet-btn" style="padding: 8px 15px; font-size: 14px;">Manage</button>
+                                </div>
+                            </div>
+                            
+                            <button class="tweet-btn" style="margin-top: 20px;">Add New Course</button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadPayments() {
+            let html = '';
+            
+            if (currentUser.role === 'student') {
+                const payment = demoData.paymentStatus.find(p => p.studentId === currentUser.id);
+                const statusClass = payment.hasPaid ? '' : payment.dueDate < new Date().toISOString().split('T')[0] ? 'overdue' : 'pending';
+                
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>Payment Status</h3>
+                            <div class="payment-status-card ${statusClass}">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div>
+                                        <div style="font-size: 24px; font-weight: bold; color: ${payment.hasPaid ? 'var(--success)' : 'var(--danger)'};">${payment.hasPaid ? 'Paid' : 'Pending'}</div>
+                                        <div style="color: var(--text-secondary);">Term Fee: $${payment.amount}</div>
+                                        <div style="color: var(--text-secondary);">Due Date: ${payment.dueDate}</div>
+                                    </div>
+                                    ${!payment.hasPaid ? `
+                                        <button class="tweet-btn" style="padding: 10px 20px;">Pay Now</button>
+                                    ` : `
+                                        <div style="color: var(--success); font-weight: bold;">✅ Paid</div>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (currentUser.role === 'admin') {
+                const paidCount = demoData.paymentStatus.filter(p => p.hasPaid).length;
+                const totalCount = demoData.paymentStatus.length;
+                const collectionRate = Math.round((paidCount / totalCount) * 100);
+                const totalCollected = paidCount * 500;
+                const pendingAmount = (totalCount - paidCount) * 500;
+                
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>Payment Management</h3>
+                            <p>Track and manage student payments across all classes.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin: 20px 0;">
+                                <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; text-align: center;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #17bf63;">${collectionRate}%</div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">Collection Rate</div>
+                                </div>
+                                <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; text-align: center;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #1da1f2;">$${totalCollected}</div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">Total Collected</div>
+                                </div>
+                                <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; text-align: center;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #e0245e;">$${pendingAmount}</div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">Pending Payments</div>
+                                </div>
+                            </div>
+                            
+                            <h4 style="margin: 20px 0 10px;">Student Payment Status</h4>
+                            ${demoData.students.map(student => {
+                                const payment = demoData.paymentStatus.find(p => p.studentId === student.id);
+                                return `
+                                    <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center;">
+                                            <div class="tweet-avatar" style="margin-right: 10px;">${student.avatar}</div>
+                                            <div>
+                                                <div style="font-weight: bold;">${student.name}</div>
+                                                <div style="color: var(--text-secondary); font-size: 14px;">${student.username}</div>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <span style="color: ${payment.hasPaid ? '#17bf63' : '#e0245e'}; font-weight: bold;">
+                                                ${payment.hasPaid ? 'Paid' : 'Pending'}
+                                            </span>
+                                            ${!payment.hasPaid ? `
+                                                <button class="tweet-btn" style="padding: 5px 10px; font-size: 12px;" onclick="sendPaymentReminder(${student.id})">Send Reminder</button>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadAssignments() {
+            const html = `
+                <div class="tweet">
+                    <div class="tweet-header">
+                        <div class="tweet-avatar">${currentUser.avatar}</div>
+                        <div>
+                            <span class="tweet-user">${currentUser.name}</span>
+                            <span class="tweet-handle">@${currentUser.username}</span>
+                        </div>
+                    </div>
+                    <div class="tweet-content">
+                        <h3>${currentUser.role === 'student' ? 'My Assignments' : 'Assignment Management'}</h3>
+                        
+                        <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                            <div style="font-weight: bold; font-size: 18px;">Calculus Problem Set</div>
+                            <div style="color: var(--text-secondary); margin: 5px 0;">Mathematics • Due: March 20, 2024</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                                <span>Status: <strong>${currentUser.role === 'student' ? 'Pending' : '12/25 submitted'}</strong></span>
+                                <button class="tweet-btn" style="padding: 8px 15px; font-size: 14px;">
+                                    ${currentUser.role === 'student' ? 'Submit' : 'Grade'}
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                            <div style="font-weight: bold; font-size: 18px;">Science Lab Report</div>
+                            <div style="color: var(--text-secondary); margin: 5px 0;">Biology • Due: March 25, 2024</div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                                <span>Status: <strong>${currentUser.role === 'student' ? 'Submitted' : '18/22 submitted'}</strong></span>
+                                <button class="tweet-btn" style="padding: 8px 15px; font-size: 14px;">
+                                    ${currentUser.role === 'student' ? 'View' : 'Grade'}
+                                </button>
+                            </div>
+                        </div>
+                        
+                        ${currentUser.role !== 'student' ? `
+                            <button class="tweet-btn" style="margin-top: 20px;">Create New Assignment</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadInbox() {
+            inboxContainer.classList.remove('hidden');
+            populateInboxContacts();
+            
+            const html = `
+                <div class="tweet">
+                    <div class="tweet-header">
+                        <div class="tweet-avatar">${currentUser.avatar}</div>
+                        <div>
+                            <span class="tweet-user">${currentUser.name}</span>
+                            <span class="tweet-handle">@${currentUser.username}</span>
+                        </div>
+                    </div>
+                    <div class="tweet-content">
+                        <h3>Inbox</h3>
+                        <p>Your conversations are available in the inbox panel. Click on a contact to start chatting.</p>
+                        <p>You can send text messages, images, and files to other users in the system.</p>
+                    </div>
+                </div>
+            `;
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadCalendar() {
+            const html = `
+                <div class="tweet">
+                    <div class="tweet-header">
+                        <div class="tweet-avatar">${currentUser.avatar}</div>
+                        <div>
+                            <span class="tweet-user">${currentUser.name}</span>
+                            <span class="tweet-handle">@${currentUser.username}</span>
+                        </div>
+                    </div>
+                    <div class="tweet-content">
+                        <h3>Academic Calendar</h3>
+                        
+                        <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                            <div style="font-weight: bold; font-size: 18px;">March 20, 2024</div>
+                            <div style="color: var(--text-secondary); margin: 5px 0;">Calculus Quiz • 10:00 AM • Room 205</div>
+                        </div>
+                        
+                        <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                            <div style="font-weight: bold; font-size: 18px;">March 22, 2024</div>
+                            <div style="color: var(--text-secondary); margin: 5px 0;">Science Fair • 9:00 AM • Science Building</div>
+                        </div>
+                        
+                        <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                            <div style="font-weight: bold; font-size: 18px;">March 25, 2024</div>
+                            <div style="color: var(--text-secondary); margin: 5px 0;">Biology Lab Report Due • 11:59 PM</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadReports() {
+            let html = '';
+            
+            if (currentUser.role === 'admin') {
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>Reports & Analytics</h3>
+                            <p>Generate and view various reports for school management.</p>
+                            
+                            <div class="report-actions">
+                                <button class="report-btn" onclick="generateReport('attendance')">
+                                    <i class="fas fa-calendar-check"></i> Attendance Report
+                                </button>
+                                <button class="report-btn" onclick="generateReport('academic')">
+                                    <i class="fas fa-chart-line"></i> Academic Performance
+                                </button>
+                                <button class="report-btn" onclick="generateReport('financial')">
+                                    <i class="fas fa-money-bill-wave"></i> Financial Report
+                                </button>
+                                <button class="report-btn" onclick="generateReport('staff')">
+                                    <i class="fas fa-chalkboard-teacher"></i> Staff Report
+                                </button>
+                            </div>
+                            
+                            <h4 style="margin: 20px 0 10px;">Recent Reports</h4>
+                            <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                <div style="font-weight: bold;">Monthly Attendance Summary - March 2024</div>
+                                <div style="color: var(--text-secondary); margin: 5px 0;">Generated on March 15, 2024</div>
+                                <button class="tweet-btn" style="margin-top: 10px; padding: 5px 10px; font-size: 14px;">Download PDF</button>
+                            </div>
+                            
+                            <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                                <div style="font-weight: bold;">Financial Statement - Q1 2024</div>
+                                <div style="color: var(--text-secondary); margin: 5px 0;">Generated on April 5, 2024</div>
+                                <button class="tweet-btn" style="margin-top: 10px; padding: 5px 10px; font-size: 14px;">Download PDF</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div class="tweet">
+                        <div class="tweet-header">
+                            <div class="tweet-avatar">${currentUser.avatar}</div>
+                            <div>
+                                <span class="tweet-user">${currentUser.name}</span>
+                                <span class="tweet-handle">@${currentUser.username}</span>
+                            </div>
+                        </div>
+                        <div class="tweet-content">
+                            <h3>Reports</h3>
+                            <p>Access to reports is limited to administrators only.</p>
+                            <p>Please contact your school administrator if you need access to specific reports.</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function loadSettings() {
+            const html = `
+                <div class="tweet">
+                    <div class="tweet-header">
+                        <div class="tweet-avatar">${currentUser.avatar}</div>
+                        <div>
+                            <span class="tweet-user">${currentUser.name}</span>
+                            <span class="tweet-handle">@${currentUser.username}</span>
+                        </div>
+                    </div>
+                    <div class="tweet-content">
+                        <h3>Account Settings</h3>
+                        
+                        <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                            <div style="font-weight: bold; margin-bottom: 10px;">Notification Preferences</div>
+                            <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                                <span>Push Notifications</span>
+                                <input type="checkbox" checked>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 10px 0;">
+                                <span>Email Notifications</span>
+                                <input type="checkbox" checked>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--card-bg); border-radius: 10px; padding: 15px; margin: 10px 0;">
+                            <div style="font-weight: bold; margin-bottom: 10px;">Security</div>
+                            <button class="tweet-btn" style="padding: 8px 15px; font-size: 14px; width: 100%; margin-bottom: 10px;">Change Password</button>
+                            <button class="tweet-btn" style="padding: 8px 15px; font-size: 14px; width: 100%; background: var(--danger);">Enable Two-Factor Authentication</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            contentFeed.innerHTML = html;
+        }
+
+        function changeTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            currentTheme = theme;
+            localStorage.setItem('theme', theme);
+        }
+
+        function populateInboxContacts() {
+            inboxContacts.innerHTML = '';
+            
+            // Add departments/groups
+            const departments = [
+                { name: 'Mathematics Department', avatar: 'MS', lastMsg: 'Calculus quiz tomorrow', time: '2h ago' },
+                { name: 'Science Department', avatar: 'SC', lastMsg: 'Lab safety guidelines', time: '1d ago' },
+                { name: 'Administration', avatar: 'AD', lastMsg: 'School closure notice', time: '2d ago' }
+            ];
+            
+            departments.forEach(dept => {
+                const contact = document.createElement('div');
+                contact.className = 'inbox-contact';
+                contact.innerHTML = `
+                    <div class="inbox-contact-avatar">${dept.avatar}</div>
+                    <div class="inbox-contact-info">
+                        <div class="inbox-contact-name">${dept.name}</div>
+                        <div class="inbox-contact-lastmsg">${dept.lastMsg}</div>
+                    </div>
+                    <div class="inbox-contact-time">${dept.time}</div>
+                `;
+                contact.addEventListener('click', () => openChat(dept.name, dept.avatar));
+                inboxContacts.appendChild(contact);
+            });
+            
+            // Add recent contacts
+            const recentContacts = [...demoData.lecturers, ...demoData.admins].slice(0, 5);
+            recentContacts.forEach(contact => {
+                if (contact.username !== currentUser.username) {
+                    const contactEl = document.createElement('div');
+                    contactEl.className = 'inbox-contact';
+                    contactEl.innerHTML = `
+                        <div class="inbox-contact-avatar">${contact.avatar}</div>
+                        <div class="inbox-contact-info">
+                            <div class="inbox-contact-name">${contact.name}</div>
+                            <div class="inbox-contact-lastmsg">Available</div>
+                        </div>
+                        <div class="inbox-contact-time">Online</div>
+                    `;
+                    contactEl.addEventListener('click', () => openChat(contact.name, contact.avatar));
+                    inboxContacts.appendChild(contactEl);
+                }
+            });
+        }
+
+        function searchContacts() {
+            const searchTerm = contactSearch.value.toLowerCase();
+            const contacts = document.querySelectorAll('.inbox-contact');
+            
+            contacts.forEach(contact => {
+                const name = contact.querySelector('.inbox-contact-name').textContent.toLowerCase();
+                if (name.includes(searchTerm)) {
+                    contact.style.display = 'flex';
+                } else {
+                    contact.style.display = 'none';
+                }
+            });
+        }
+
+        function openChat(name, avatar) {
+            inboxChat.classList.remove('hidden');
+            chatName.textContent = name;
+            chatAvatar.textContent = avatar;
+            inboxMessages.innerHTML = '';
+            
+            // Add welcome message
+            const welcomeMsg = document.createElement('div');
+            welcomeMsg.className = 'inbox-message';
+            welcomeMsg.innerHTML = `
+                <div class="inbox-message-content">
+                    Hello! How can I help you today?
+                    <div class="inbox-message-time">${getCurrentTime()}</div>
+                </div>
+            `;
+            inboxMessages.appendChild(welcomeMsg);
+        }
+
+        function sendInboxMessage() {
+            const message = inboxInput.value.trim();
+            if (message) {
+                const messageElement = document.createElement('div');
+                messageElement.className = 'inbox-message sent';
+                messageElement.innerHTML = `
+                    <div class="inbox-message-content">
+                        ${message}
+                        <div class="inbox-message-time">${getCurrentTime()}</div>
+                    </div>
+                `;
+                inboxMessages.appendChild(messageElement);
+                inboxInput.value = '';
+                inboxMessages.scrollTop = inboxMessages.scrollHeight;
+                
+                // Simulate reply after a short delay
+                setTimeout(() => {
+                    const replies = [
+                        "Thanks for your message!",
+                        "I'll get back to you soon.",
+                        "Can you provide more details?",
+                        "I'm currently unavailable, but I'll respond later."
+                    ];
+                    const reply = replies[Math.floor(Math.random() * replies.length)];
+                    
+                    const replyElement = document.createElement('div');
+                    replyElement.className = 'inbox-message';
+                    replyElement.innerHTML = `
+                        <div class="inbox-message-content">
+                            ${reply}
+                            <div class="inbox-message-time">${getCurrentTime()}</div>
+                        </div>
+                    `;
+                    inboxMessages.appendChild(replyElement);
+                    inboxMessages.scrollTop = inboxMessages.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function createPost() {
+            const content = composeInput.value.trim();
+            if (content) {
+                // Create new post
+                const newPost = {
+                    id: demoData.posts.length + 1,
+                    userId: currentUser.id,
+                    content: content,
+                    timestamp: new Date(),
+                    likes: 0,
+                    comments: 0,
+                    shares: 0
+                };
+                
+                demoData.posts.unshift(newPost);
+                
+                // Reset compose area
+                composeInput.value = '';
+                composePreview.innerHTML = '';
+                composePost.classList.add('hidden');
+                
+                // Reload dashboard to show new post
+                if (currentPage === 'dashboard') {
+                    loadDashboard();
+                }
+                
+                alert('Post published successfully!');
+            }
+        }
+
+        function handleAvatarUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    userAvatar = event.target.result;
+                    userAvatarElement.style.backgroundImage = `url(${userAvatar})`;
+                    userAvatarElement.textContent = '';
+                    composeAvatar.style.backgroundImage = `url(${userAvatar})`;
+                    composeAvatar.textContent = '';
+                    profileAvatarLarge.style.backgroundImage = `url(${userAvatar})`;
+                    profileAvatarLarge.textContent = '';
+                    
+                    // Save to localStorage
+                    localStorage.setItem(`avatar_${currentUser.username}`, userAvatar);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function openProfileModal() {
+            profileName.value = currentUser.name;
+            profileEmail.value = currentUser.email;
+            profilePhone.value = currentUser.phone;
+            profileBio.value = currentUser.bio;
+            
+            // Set avatar
+            profileAvatarLarge.textContent = currentUser.avatar;
+            if (userAvatar) {
+                profileAvatarLarge.style.backgroundImage = `url(${userAvatar})`;
+                profileAvatarLarge.textContent = '';
+            } else {
+                profileAvatarLarge.style.backgroundImage = '';
+                profileAvatarLarge.textContent = currentUser.avatar;
+            }
+            
+            profileModal.classList.remove('hidden');
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            
+            // Update current user data
+            currentUser.name = profileName.value;
+            currentUser.email = profileEmail.value;
+            currentUser.phone = profilePhone.value;
+            currentUser.bio = profileBio.value;
+            
+            // Update UI
+            userName.textContent = currentUser.name;
+            userAvatarElement.textContent = currentUser.avatar;
+            if (userAvatar) {
+                userAvatarElement.style.backgroundImage = `url(${userAvatar})`;
+                userAvatarElement.textContent = '';
+            }
+            
+            alert('Profile updated successfully!');
+            profileModal.classList.add('hidden');
+        }
+
+        function toggleAttendance(studentId) {
+            const card = event.currentTarget;
+            const status = card.querySelector('.attendance-status');
+            
+            if (status.classList.contains('status-present')) {
+                status.classList.remove('status-present');
+                status.classList.add('status-absent');
+                status.textContent = 'Absent';
+            } else {
+                status.classList.remove('status-absent');
+                status.classList.add('status-present');
+                status.textContent = 'Present';
+            }
+        }
+
+        function sendPaymentReminder(studentId) {
+            const student = demoData.students.find(s => s.id === studentId);
+            alert(`Payment reminder sent to ${student.name} (${student.username})`);
+        }
+
+        function generateReport(type) {
+            const reportNames = {
+                attendance: 'Attendance Report',
+                academic: 'Academic Performance Report',
+                financial: 'Financial Report',
+                staff: 'Staff Report'
+            };
+            
+            alert(`${reportNames[type]} generated successfully!\n\nThe report has been saved and is available for download.`);
+        }
+
+        function logout() {
+            if(confirm('Are you sure you want to logout?')) {
+                currentUser = null;
+                appContainer.classList.add('hidden');
+                loginScreen.classList.remove('hidden');
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('currentPage');
+            }
+        }
+
+        function getTimeAgo(timestamp) {
+            const now = new Date();
+            const diff = now - timestamp;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+            
+            if (days > 0) return `${days}d ago`;
+            if (hours > 0) return `${hours}h ago`;
+            if (minutes > 0) return `${minutes}m ago`;
+            return 'Just now';
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Initialize
+        updateUsernamePlaceholder('student');
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            changeTheme(savedTheme);
+            themeOptionBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.theme === savedTheme);
+            });
+        }
+        
+        // Check if user is already logged in
+        const savedUser = localStorage.getItem('currentUser');
+        const savedPage = localStorage.getItem('currentPage');
+        if (savedUser) {
+            currentUser = JSON.parse(savedUser);
+            loginScreen.classList.add('hidden');
+            appContainer.classList.remove('hidden');
+            updateUserInterface();
+            
+            // Load saved avatar
+            const savedAvatar = localStorage.getItem(`avatar_${currentUser.username}`);
+            if (savedAvatar) {
+                userAvatar = savedAvatar;
+                userAvatarElement.style.backgroundImage = `url(${savedAvatar})`;
+                userAvatarElement.textContent = '';
+                composeAvatar.style.backgroundImage = `url(${savedAvatar})`;
+                composeAvatar.textContent = '';
+            }
+            
+            // Load saved page or default to dashboard
+            if (savedPage) {
+                navigateToPage(savedPage);
+            } else {
+                loadPageContent('dashboard');
+            }
+        }
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === profileModal) {
+                profileModal.classList.add('hidden');
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('mobile-hidden', 'mobile-visible');
+                mainContent.classList.remove('full-width');
+            } else {
+                sidebar.classList.add('mobile-hidden');
+                mainContent.classList.add('full-width');
+            }
+        });
+
+        // Initialize for mobile
+        if (window.innerWidth <= 768) {
+            sidebar.classList.add('mobile-hidden');
+            mainContent.classList.add('full-width');
+        }
+    </script>
+</body>
+</html>
